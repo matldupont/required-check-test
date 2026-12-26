@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    name: ${{ !startsWith(github.head_ref, 'skip') && 'verify' || 'verify (not run)' }}
+    name: verify
     if: ${{ !startsWith(github.head_ref, 'skip') }}
     runs-on: ubuntu-latest
     steps:
