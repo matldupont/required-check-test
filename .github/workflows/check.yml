@@ -1,0 +1,13 @@
+name: check
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: ${{ !startsWith(github.head_ref, 'skip') && 'verify' || 'verify (not run)' }}
+    if: ${{ !startsWith(github.head_ref, 'skip') }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
